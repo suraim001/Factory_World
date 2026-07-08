@@ -1,0 +1,623 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="factory">
+
+    <physics name="1ms" type="dart">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.5</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics"/>
+
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+    </plugin>
+
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster"/>
+
+    <plugin
+        filename="gz-sim-user-commands-system"
+        name="gz::sim::systems::UserCommands">
+    </plugin>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.8 0.8 0.8 1</background>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <direction>-0.3 0.3 -1</direction>
+    </light>
+
+    <model name="room">
+      <static>true</static>
+      <link name="link">
+
+        <collision name="floor_collision">
+          <geometry>
+            <box><size>12 12 0.1</size></box>
+          </geometry>
+          <pose>0 0 -0.05 0 0 0</pose>
+        </collision>
+
+        <visual name="floor_visual">
+          <geometry>
+            <box><size>12 12 0.1</size></box>
+          </geometry>
+          <pose>0 0 -0.05 0 0 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="wall_back_collision">
+          <geometry><box><size>12 0.1 4</size></box></geometry>
+          <pose>0 -6 2 0 0 0</pose>
+        </collision>
+        <visual name="wall_back">
+          <geometry><box><size>12 0.1 4</size></box></geometry>
+          <pose>0 -6 2 0 0 0</pose>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+
+        <collision name="wall_front_left_collision">
+          <geometry><box><size>4 0.1 4</size></box></geometry>
+          <pose>-4 6 2 0 0 0</pose>
+        </collision>
+        <visual name="wall_front_left">
+          <geometry><box><size>4 0.1 4</size></box></geometry>
+          <pose>-4 6 2 0 0 0</pose>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+
+        <collision name="wall_front_right_collision">
+          <geometry><box><size>4 0.1 4</size></box></geometry>
+          <pose>4 6 2 0 0 0</pose>
+        </collision>
+        <visual name="wall_front_right">
+          <geometry><box><size>4 0.1 4</size></box></geometry>
+          <pose>4 6 2 0 0 0</pose>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+
+        <collision name="wall_left_collision">
+          <geometry><box><size>0.1 12 4</size></box></geometry>
+          <pose>-6 0 2 0 0 0</pose>
+        </collision>
+        <visual name="wall_left">
+          <geometry><box><size>0.1 12 4</size></box></geometry>
+          <pose>-6 0 2 0 0 0</pose>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+
+        <collision name="wall_right_collision">
+          <geometry><box><size>0.1 12 4</size></box></geometry>
+          <pose>6 0 2 0 0 0</pose>
+        </collision>
+        <visual name="wall_right">
+          <geometry><box><size>0.1 12 4</size></box></geometry>
+          <pose>6 0 2 0 0 0</pose>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="table">
+      <static>true</static>
+      <link name="link">
+
+        <collision name="top_collision">
+          <geometry>
+            <box><size>1.5 1.0 0.05</size></box>
+          </geometry>
+          <pose>0 0 0.75 0 0 0</pose>
+        </collision>
+
+        <visual name="top_visual">
+          <geometry>
+            <box><size>1.5 1.0 0.05</size></box>
+          </geometry>
+          <pose>0 0 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.6 0.3 0.1 1</ambient>
+            <diffuse>0.6 0.3 0.1 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <visual name="leg1">
+          <geometry><box><size>0.07 0.07 0.75</size></box></geometry>
+          <pose>-0.65 -0.45 0.375 0 0 0</pose>
+        </visual>
+
+        <visual name="leg2">
+          <geometry><box><size>0.07 0.07 0.75</size></box></geometry>
+          <pose>0.65 -0.45 0.375 0 0 0</pose>
+        </visual>
+
+        <visual name="leg3">
+          <geometry><box><size>0.07 0.07 0.75</size></box></geometry>
+          <pose>-0.65 0.45 0.375 0 0 0</pose>
+        </visual>
+
+        <visual name="leg4">
+          <geometry><box><size>0.07 0.07 0.75</size></box></geometry>
+          <pose>0.65 0.45 0.375 0 0 0</pose>
+        </visual>
+
+      </link>
+    </model>
+
+    <actor name="human">
+      <pose>0 6 1.05 0 0 0</pose>
+      <skin>
+        <filename>/home/fawaj_suraim/ur3_ws/src/factory_world/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+        <filename>/home/fawaj_suraim/ur3_ws/src/factory_world/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      
+      <!-- <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/cmd_vel</topic>
+      </plugin> -->
+
+      <plugin name="gazebo_ros_actor_plugin::GazeboRosActorCommand" filename="libgazebo_ros_actor_plugin.so">
+        <follow_mode>velocity</follow_mode>
+        <vel_topic>/cmd_vel</vel_topic>
+        <animation_factor>4.0</animation_factor>
+        <linear_velocity>1.5</linear_velocity>
+        <angular_velocity>2.0</angular_velocity>
+      </plugin>
+    </actor>
+
+    <model name="human_shadow">
+      <pose>0 6 1.05 0 0 0</pose> 
+      <static>false</static>
+      
+      <link name="base_link">
+        <kinematic>false</kinematic> 
+        <gravity>true</gravity> 
+        
+        <inertial>
+          <mass>70.0</mass>
+          <inertia>
+            <ixx>10.0</ixx>
+            <iyy>10.0</iyy>
+            <izz>2.0</izz>
+          </inertia>
+        </inertial>
+        
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.3</radius>
+              <length>1.8</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.1</mu>
+                <mu2>0.1</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+
+        <!-- <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.3</radius>
+              <length>1.8</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 0.5</ambient>
+            <diffuse>1 0 0 0.5</diffuse>
+          </material>
+        </visual>  -->
+      </link>
+
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/cmd_vel</topic>
+      </plugin>
+
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_model_pose>true</publish_model_pose>
+        <update_frequency>50</update_frequency>
+      </plugin>
+
+    </model>
+
+    <model name="camera1">
+      <static>true</static>
+      <pose>-5.8 -5.8 3.5 0 0.4 0.8</pose>
+
+      <link name="link">
+
+        <sensor name="depth1" type="depth">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/camera1</topic>
+        </sensor>
+
+        <sensor name="rgb1" type="camera">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/rgb_camera1</topic>
+        </sensor>
+
+        <visual name="body">
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 0 0 1.5708 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <visual name="red_band">
+          <pose>0.05 0 0 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.085</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
+          </material>
+        </visual>
+
+        <visual name="mount">
+          <pose>-0.2 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box><size>0.1 0.1 0.2</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="camera2">
+      <static>true</static>
+      <pose>5.8 -5.8 3.5 0 0.4 2.3</pose>
+
+      <link name="link">
+
+        <!-- <sensor name="depth2" type="depth">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/camera2</topic>
+        </sensor>
+
+        <sensor name="rgb2" type="camera">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/rgb_camera2</topic>
+        </sensor> -->
+
+        <visual name="body">
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 0 0 1.5708 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <visual name="red_band">
+          <pose>0.05 0 0 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.085</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
+          </material>
+        </visual>
+
+        <visual name="mount">
+          <pose>-0.2 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box><size>0.1 0.1 0.2</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="camera3">
+      <static>true</static>
+      <pose>-5.8 5.8 3.5 0 0.4 -0.8</pose>
+
+      <link name="link">
+        <!-- <sensor name="depth3" type="depth">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/camera3</topic>
+        </sensor>
+
+        <sensor name="rgb3" type="camera">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/rgb_camera3</topic>
+        </sensor> -->
+
+        <visual name="body">
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 0 0 1.5708 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <visual name="red_band">
+          <pose>0.05 0 0 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.085</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
+          </material>
+        </visual>
+
+        <visual name="mount">
+          <pose>-0.2 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box><size>0.1 0.1 0.2</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="camera4">
+      <static>true</static>
+      <pose>5.8 5.8 3.5 0 0.4 -2.3</pose>
+
+      <link name="link">
+        <!-- <sensor name="depth4" type="depth">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/camera4</topic>
+        </sensor>
+
+        <sensor name="rgb4" type="camera">
+          <update_rate>60</update_rate>
+          <camera>
+            <horizontal_fov>1.2</horizontal_fov>
+
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+
+            <clip>
+              <near>0.1</near>
+              <far>15</far>
+            </clip>
+          </camera>
+
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <topic>/rgb_camera4</topic>
+        </sensor> -->
+
+        <visual name="body">
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>0.30</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 0 0 1.5708 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+
+        <visual name="red_band">
+          <pose>0.05 0 0 0 1.5708 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.085</radius>
+              <length>0.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.3 0.3 0.3 1</specular>
+          </material>
+        </visual>
+
+        <visual name="mount">
+          <pose>-0.2 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box><size>0.1 0.1 0.2</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+  </world>
+</sdf>
